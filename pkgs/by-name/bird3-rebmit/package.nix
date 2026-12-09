@@ -12,14 +12,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bird";
-  version = "3.4.0-unstable-2026-10-16";
+  version = "3.4.1-unstable-2026-12-09";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "rebmit";
     repo = "bird";
-    rev = "a55482f994954fed683b27d27ad9990878a5c7ec";
+    rev = "1780a3587dc9111b0b16e8320aac6eadff1eb143";
     fetchSubmodules = false;
-    hash = "sha256-SQxQHPnCK09ymtMUfpjDWw+4lcKnai0ib0q4iUTB4KQ=";
+    hash = "sha256-5ONQaduiyyN5AB5d5nUSB4FtQ2eXmQc67wRYQbiiP/A=";
   };
 
   nativeBuildInputs = [
@@ -43,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
     "--localstatedir=/var"
     "--runstatedir=/run/bird"
   ];
+
+  enableParallelBuilding = true;
+
+  doCheck = true;
 
   passthru = {
     updateScript = nix-update-script {
