@@ -43,7 +43,7 @@ in
           [ "h3" ]
         ];
         strict_sni_host = true;
-        tls_connection_policies = lib.mkAfter [ { } ];
+        tls_connection_policies = lib.mkAfter [ { protocol_min = "tls1.3"; } ];
       };
     };
 
