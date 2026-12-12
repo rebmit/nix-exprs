@@ -19,6 +19,24 @@ in
         man.enable = lib.mkDefault true;
       };
 
+      nix = {
+        channel.enable = lib.mkDefault false;
+        settings = {
+          allowed-users = [ "@staff" ];
+          builders-use-substitutes = true;
+          flake-registry = "";
+          experimental-features = [
+            "flakes"
+            "nix-command"
+          ];
+          keep-derivations = true;
+          keep-going = true;
+          keep-outputs = true;
+          trusted-users = [ "@admin" ];
+          use-registries = true;
+        };
+      };
+
       nixpkgs.flake = {
         setNixPath = lib.mkDefault false;
         setFlakeRegistry = lib.mkDefault false;
@@ -70,6 +88,29 @@ in
 
       networking = {
         useNetworkd = lib.mkDefault true;
+      };
+
+      nix = {
+        channel.enable = lib.mkDefault false;
+        settings = {
+          allowed-users = [ "@users" ];
+          auto-allocate-uids = true;
+          auto-optimise-store = true;
+          builders-use-substitutes = true;
+          flake-registry = "";
+          experimental-features = [
+            "auto-allocate-uids"
+            "cgroups"
+            "flakes"
+            "nix-command"
+          ];
+          keep-derivations = true;
+          keep-going = true;
+          keep-outputs = true;
+          trusted-users = [ "@wheel" ];
+          use-cgroups = true;
+          use-registries = true;
+        };
       };
 
       nixpkgs.flake = {
