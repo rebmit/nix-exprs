@@ -97,6 +97,17 @@ in
         stub-ld.enable = lib.mkDefault false;
       };
 
+      i18n = {
+        defaultLocale = lib.mkDefault "C.UTF-8";
+        defaultCharset = lib.mkDefault "UTF-8";
+        extraLocales = [
+          "en_HK.UTF-8/UTF-8"
+          "en_US.UTF-8/UTF-8"
+          "zh_CN.UTF-8/UTF-8"
+          "zh_HK.UTF-8/UTF-8"
+        ];
+      };
+
       networking = {
         nftables.enable = lib.mkDefault true;
         useNetworkd = lib.mkDefault true;
@@ -183,6 +194,8 @@ in
         nixos-init.enable = lib.mkDefault true;
         tools.nixos-version.enable = lib.mkDefault true;
       };
+
+      time.timeZone = lib.mkDefault "Asia/Hong_Kong";
 
       users.mutableUsers = lib.mkDefault false;
     };
