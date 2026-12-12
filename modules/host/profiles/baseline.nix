@@ -1,6 +1,11 @@
 { lib, ... }:
 
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  nixosConfig,
+  ...
+}:
 
 let
   cfg = config.profiles.baseline;
@@ -61,6 +66,12 @@ in
           "net.ipv4.tcp_congestion_control" = "bbr";
           "net.core.rmem_max" = 7500000;
           "net.core.wmem_max" = 7500000;
+        }
+        // lib.optionalAttrs nixosConfig.services.zram-generator.enable {
+          "vm.swappiness" = 180;
+          "vm.watermark_boost_factor" = 0;
+          "vm.watermark_scale_factor" = 125;
+          "vm.page-cluster" = 0;
         };
         tmp.useTmpfs = lib.mkDefault true;
       };
@@ -152,6 +163,13 @@ in
         userborn = {
           enable = lib.mkDefault true;
           passwordFilesLocation = "/var/lib/userborn";
+        };
+        zram-generator = {
+          enable = lib.mkDefault true;
+          settings.zram0 = {
+            compression-algorithm = "zstd";
+            zram-size = "ram / 2";
+          };
         };
       };
 
