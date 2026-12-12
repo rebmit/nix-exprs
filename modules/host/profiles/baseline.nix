@@ -1,0 +1,112 @@
+{ lib, ... }:
+
+{ config, pkgs, ... }:
+
+let
+  cfg = config.profiles.baseline;
+in
+{
+  options.profiles.baseline = {
+    enable = lib.mkEnableOption "baseline host configuration";
+  };
+
+  config = lib.mkIf cfg.enable {
+    _.darwin = {
+      documentation = {
+        enable = lib.mkDefault false;
+        doc.enable = lib.mkDefault false;
+        info.enable = lib.mkDefault false;
+        man.enable = lib.mkDefault true;
+      };
+
+      nixpkgs.flake = {
+        setNixPath = lib.mkDefault false;
+        setFlakeRegistry = lib.mkDefault false;
+      };
+
+      system = {
+        tools = {
+          enable = lib.mkDefault false;
+          darwin-version.enable = lib.mkDefault true;
+        };
+      };
+    };
+
+    _.nixos = {
+      boot = {
+        bcache.enable = lib.mkDefault false;
+        kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+        kernelParams = lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [ "ia32_emulation=0" ];
+        kernel.sysctl = {
+          "kernel.panic" = 60;
+          "net.core.default_qdisc" = "fq";
+          "net.ipv4.tcp_congestion_control" = "bbr";
+          "net.core.rmem_max" = 7500000;
+          "net.core.wmem_max" = 7500000;
+        };
+        tmp.useTmpfs = lib.mkDefault true;
+      };
+
+      documentation = {
+        enable = lib.mkDefault true;
+        doc.enable = lib.mkDefault false;
+        info.enable = lib.mkDefault false;
+        man = {
+          enable = lib.mkDefault true;
+          cache.enable = lib.mkDefault false;
+          man-db.enable = lib.mkDefault true;
+        };
+        nixos.enable = lib.mkDefault false;
+      };
+
+      environment = {
+        defaultPackages = lib.mkDefault (
+          lib.attrValues {
+            inherit (pkgs) micro;
+          }
+        );
+        stub-ld.enable = lib.mkDefault false;
+      };
+
+      networking = {
+        useNetworkd = lib.mkDefault true;
+      };
+
+      nixpkgs.flake = {
+        setNixPath = lib.mkDefault false;
+        setFlakeRegistry = lib.mkDefault false;
+      };
+
+      programs = {
+        fuse.enable = lib.mkDefault false;
+        nano.enable = lib.mkDefault false;
+      };
+
+      services = {
+        logrotate.enable = lib.mkDefault false;
+        lvm.enable = lib.mkDefault false;
+        ntpd-rs = {
+          enable = lib.mkDefault true;
+          settings.observability.log-level = "warn";
+        };
+        timesyncd.enable = lib.mkDefault false;
+        userborn = {
+          enable = lib.mkDefault true;
+          passwordFilesLocation = "/var/lib/userborn";
+        };
+      };
+
+      system = {
+        disableInstallerTools = lib.mkDefault true;
+        etc.overlay = {
+          enable = lib.mkDefault true;
+          mutable = lib.mkDefault false;
+        };
+        nixos-init.enable = lib.mkDefault true;
+        tools.nixos-version.enable = lib.mkDefault true;
+      };
+
+      users.mutableUsers = lib.mkDefault false;
+    };
+  };
+}
