@@ -98,6 +98,7 @@ in
       };
 
       networking = {
+        nftables.enable = lib.mkDefault true;
         useNetworkd = lib.mkDefault true;
       };
 
