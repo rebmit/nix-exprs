@@ -126,6 +126,24 @@ in
       services = {
         logrotate.enable = lib.mkDefault false;
         lvm.enable = lib.mkDefault false;
+        openssh.settings = {
+          Ciphers = lib.mkDefault [
+            "chacha20-poly1305@openssh.com"
+            "aes256-gcm@openssh.com"
+          ];
+          ClientAliveInterval = 15;
+          ClientAliveCountMax = 4;
+          KbdInteractiveAuthentication = false;
+          KexAlgorithms = lib.mkDefault [
+            "mlkem768x25519-sha256"
+            "sntrup761x25519-sha512"
+            "sntrup761x25519-sha512@openssh.com"
+          ];
+          Macs = lib.mkDefault [ "hmac-sha2-512-etm@openssh.com" ];
+          PasswordAuthentication = false;
+          PermitRootLogin = "prohibit-password";
+          PerSourceNetBlockSize = "24:64";
+        };
         ntpd-rs = {
           enable = lib.mkDefault true;
           settings.observability.log-level = "warn";
