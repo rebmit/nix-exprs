@@ -196,9 +196,12 @@ in
 
       system = {
         disableInstallerTools = lib.mkDefault true;
-        etc.overlay = {
-          enable = lib.mkDefault true;
-          mutable = lib.mkDefault false;
+        etc = {
+          overlay = {
+            enable = lib.mkDefault true;
+            mutable = lib.mkDefault false;
+          };
+          machine-id.enable = lib.mkDefault true;
         };
         nixos-init.enable = lib.mkDefault true;
         tools.nixos-version.enable = lib.mkDefault true;
