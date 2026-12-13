@@ -159,23 +159,43 @@ in
       services = {
         logrotate.enable = lib.mkDefault false;
         lvm.enable = lib.mkDefault false;
-        openssh.settings = {
-          Ciphers = lib.mkDefault [
-            "chacha20-poly1305@openssh.com"
-            "aes256-gcm@openssh.com"
-          ];
-          ClientAliveInterval = 15;
-          ClientAliveCountMax = 4;
-          KbdInteractiveAuthentication = false;
-          KexAlgorithms = lib.mkDefault [
-            "mlkem768x25519-sha256"
-            "sntrup761x25519-sha512"
-            "sntrup761x25519-sha512@openssh.com"
-          ];
-          Macs = lib.mkDefault [ "hmac-sha2-512-etm@openssh.com" ];
-          PasswordAuthentication = false;
-          PermitRootLogin = "prohibit-password";
-          PerSourceNetBlockSize = "24:64";
+        openssh = {
+          enableRecommendedAlgorithms = lib.mkDefault false;
+          settings = {
+            CASignatureAlgorithms = lib.concatStringsSep "," [
+              "ecdsa-sha2-nistp521"
+              "ecdsa-sha2-nistp384"
+            ];
+            Ciphers = [
+              "chacha20-poly1305@openssh.com"
+              "aes256-gcm@openssh.com"
+            ];
+            ClientAliveInterval = 15;
+            ClientAliveCountMax = 4;
+            HostKeyAlgorithms = lib.concatStringsSep "," [
+              "ecdsa-sha2-nistp521"
+              "ecdsa-sha2-nistp521-cert-v01@openssh.com"
+              "ecdsa-sha2-nistp384"
+              "ecdsa-sha2-nistp384-cert-v01@openssh.com"
+            ];
+            KbdInteractiveAuthentication = false;
+            KexAlgorithms = [
+              "mlkem768x25519-sha256"
+              "sntrup761x25519-sha512"
+              "sntrup761x25519-sha512@openssh.com"
+            ];
+            Macs = [ "hmac-sha2-512-etm@openssh.com" ];
+            PasswordAuthentication = false;
+            PermitRootLogin = "prohibit-password";
+            PerSourceNetBlockSize = "24:64";
+            PubkeyAcceptedAlgorithms = lib.concatStringsSep "," [
+              "ecdsa-sha2-nistp521"
+              "ecdsa-sha2-nistp521-cert-v01@openssh.com"
+              "ecdsa-sha2-nistp384"
+              "ecdsa-sha2-nistp384-cert-v01@openssh.com"
+            ];
+            RequiredRSASize = 4096;
+          };
         };
         ntpd-rs = {
           enable = lib.mkDefault true;
