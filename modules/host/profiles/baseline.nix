@@ -133,6 +133,7 @@ in
           trusted-users = [ "@wheel" ];
           use-cgroups = true;
           use-registries = true;
+          use-xdg-base-directories = true;
         };
       };
 
