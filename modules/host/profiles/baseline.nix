@@ -146,6 +146,15 @@ in
         nano.enable = lib.mkDefault false;
       };
 
+      security = {
+        sudo.enable = lib.mkDefault false;
+        sudo-rs = {
+          enable = lib.mkDefault true;
+          execWheelOnly = true;
+          wheelNeedsPassword = true;
+        };
+      };
+
       services = {
         logrotate.enable = lib.mkDefault false;
         lvm.enable = lib.mkDefault false;
