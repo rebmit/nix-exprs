@@ -3,6 +3,7 @@
   ./misc/assertions.nix
   ./misc/class.nix
   ./misc/nixpkgs.nix
+  ./os-specific/nixos/machine-id.nix
   ./profiles/baseline.nix
   ./services/caddy/default.nix
   ./services/caddy/http.nix
