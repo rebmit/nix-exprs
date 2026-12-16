@@ -9,6 +9,7 @@
         class = "host";
         args = {
           inherit inputs lib;
+          project = config;
         };
       }
     );

@@ -12,6 +12,7 @@
             class = "dev";
             args = {
               inherit inputs lib pkgs;
+              project = config;
             };
           }
         );
