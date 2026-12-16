@@ -60,6 +60,8 @@ in
 
     _.nixos.environment.etc."caddy/config.json".source = configFile;
 
+    _.nixos.system.persistence.state.directories = [ "/var/lib/private/caddy" ];
+
     _.nixos.systemd.services.caddy = {
       serviceConfig = {
         Type = "notify";

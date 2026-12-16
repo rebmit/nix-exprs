@@ -225,6 +225,15 @@ in
           machine-id.enable = lib.mkDefault true;
         };
         nixos-init.enable = lib.mkDefault true;
+        persistence.state.directories = lib.optionals nixosConfig.services.userborn.enable [
+          {
+            directory = "/var/lib/userborn";
+            inInitrd = true;
+            user = "root";
+            group = "root";
+            mode = "0755";
+          }
+        ];
         tools.nixos-version.enable = lib.mkDefault true;
       };
 
