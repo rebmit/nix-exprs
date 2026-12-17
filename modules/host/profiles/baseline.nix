@@ -25,7 +25,7 @@ in
       };
 
       nix = {
-        channel.enable = lib.mkDefault false;
+        channel.enable = false;
         settings = {
           allowed-users = [ "@staff" ];
           builders-use-substitutes = true;
@@ -89,12 +89,10 @@ in
       };
 
       environment = {
-        defaultPackages = lib.mkDefault (
-          lib.attrValues {
-            inherit (pkgs) micro;
-          }
-        );
-        stub-ld.enable = lib.mkDefault false;
+        defaultPackages = lib.attrValues {
+          inherit (pkgs) micro;
+        };
+        stub-ld.enable = false;
       };
 
       i18n = {
@@ -109,12 +107,12 @@ in
       };
 
       networking = {
-        nftables.enable = lib.mkDefault true;
-        useNetworkd = lib.mkDefault true;
+        nftables.enable = true;
+        useNetworkd = true;
       };
 
       nix = {
-        channel.enable = lib.mkDefault false;
+        channel.enable = false;
         settings = {
           allowed-users = [ "@users" ];
           auto-allocate-uids = true;
@@ -144,13 +142,13 @@ in
 
       programs = {
         fuse.enable = lib.mkDefault false;
-        nano.enable = lib.mkDefault false;
+        nano.enable = false;
       };
 
       security = {
-        sudo.enable = lib.mkDefault false;
+        sudo.enable = false;
         sudo-rs = {
-          enable = lib.mkDefault true;
+          enable = true;
           execWheelOnly = true;
           wheelNeedsPassword = true;
         };
@@ -160,7 +158,7 @@ in
         logrotate.enable = lib.mkDefault false;
         lvm.enable = lib.mkDefault false;
         openssh = {
-          enableRecommendedAlgorithms = lib.mkDefault false;
+          enableRecommendedAlgorithms = false;
           settings = {
             CASignatureAlgorithms = lib.concatStringsSep "," [
               "ecdsa-sha2-nistp521"
@@ -198,12 +196,12 @@ in
           };
         };
         ntpd-rs = {
-          enable = lib.mkDefault true;
+          enable = true;
           settings.observability.log-level = "warn";
         };
-        timesyncd.enable = lib.mkDefault false;
+        timesyncd.enable = false;
         userborn = {
-          enable = lib.mkDefault true;
+          enable = true;
           passwordFilesLocation = "/var/lib/userborn";
         };
         zram-generator = {
@@ -219,12 +217,12 @@ in
         disableInstallerTools = lib.mkDefault true;
         etc = {
           overlay = {
-            enable = lib.mkDefault true;
-            mutable = lib.mkDefault false;
+            enable = true;
+            mutable = false;
           };
-          machine-id.enable = lib.mkDefault true;
+          machine-id.enable = true;
         };
-        nixos-init.enable = lib.mkDefault true;
+        nixos-init.enable = true;
         persistence.state.directories = lib.optionals nixosConfig.services.userborn.enable [
           {
             directory = "/var/lib/userborn";
@@ -239,7 +237,7 @@ in
 
       time.timeZone = lib.mkDefault "Asia/Hong_Kong";
 
-      users.mutableUsers = lib.mkDefault false;
+      users.mutableUsers = false;
     };
   };
 }
