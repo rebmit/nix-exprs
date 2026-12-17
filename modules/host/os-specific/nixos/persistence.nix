@@ -98,7 +98,7 @@ let
       });
       default = [ ];
       description = ''
-        System directories persisted under `/persist/${bucket}` (${description}).
+        System directories persisted under `${rootPath}/${bucket}` (${description}).
       '';
     };
 
@@ -106,7 +106,7 @@ let
       type = lib.types.lazyAttrsOf userType;
       default = { };
       description = ''
-        Per-user home directories persisted under `/persist/${bucket}` (${description}).
+        Per-user home directories persisted under `${rootPath}/${bucket}` (${description}).
       '';
     };
   };
@@ -233,9 +233,9 @@ let
       DefaultDependencies = false;
       RefuseManualStop = onBoot;
       RequiresMountsFor = [
-        "/persist/cache"
-        "/persist/data"
-        "/persist/state"
+        "${rootPath}/cache"
+        "${rootPath}/data"
+        "${rootPath}/state"
       ];
     };
     serviceConfig = {
@@ -305,7 +305,7 @@ in
       assertions = [
         {
           assertion = missingBucketMounts == [ ];
-          message = "system.persistence requires fileSystems.\"/persist\" or per-bucket mounts for: ${toString missingBucketMounts}";
+          message = "system.persistence requires fileSystems.\"${rootPath}\" or per-bucket mounts for: ${toString missingBucketMounts}";
         }
         {
           assertion = missingNeededForBoot == [ ];
@@ -352,9 +352,9 @@ in
             RefuseManualStop = true;
             RequiresMountsFor = [
               "/sysroot/etc"
-              "/sysroot/persist/cache"
-              "/sysroot/persist/data"
-              "/sysroot/persist/state"
+              "/sysroot${rootPath}/cache"
+              "/sysroot${rootPath}/data"
+              "/sysroot${rootPath}/state"
             ];
           };
           serviceConfig = {
