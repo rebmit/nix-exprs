@@ -159,6 +159,12 @@ in
         lvm.enable = lib.mkDefault false;
         openssh = {
           enableRecommendedAlgorithms = false;
+          hostKeys = lib.mkDefault [
+            {
+              path = "/var/lib/nixos/openssh/ssh_host_ecdsa_key";
+              type = "ecdsa-sha2-nistp521";
+            }
+          ];
           settings = {
             CASignatureAlgorithms = lib.concatStringsSep "," [
               "ecdsa-sha2-nistp521"
