@@ -82,15 +82,25 @@ in
         info.enable = lib.mkDefault false;
         man = {
           enable = lib.mkDefault true;
-          cache.enable = lib.mkDefault false;
-          man-db.enable = lib.mkDefault true;
+          cache.enable = false;
+          man-db.enable = true;
         };
         nixos.enable = lib.mkDefault false;
       };
 
       environment = {
         defaultPackages = lib.attrValues {
-          inherit (pkgs) micro;
+          inherit (pkgs)
+            binutils
+            fd
+            file
+            jq
+            micro
+            openssl
+            ripgrep
+            rsync
+            strace
+            ;
         };
         stub-ld.enable = false;
       };
@@ -141,7 +151,29 @@ in
       };
 
       programs = {
+        fish = {
+          enable = true;
+          useBabelfish = true;
+          generateCompletions = false;
+        };
         fuse.enable = lib.mkDefault false;
+        git = {
+          enable = true;
+          lfs.enable = true;
+        };
+        htop = {
+          enable = true;
+          settings = {
+            show_program_path = false;
+            highlight_base_name = true;
+            tree_view = true;
+            hide_userland_threads = true;
+            show_thread_names = true;
+            detailed_cpu_time = true;
+            show_cpu_frequency = true;
+            show_cpu_temperature = true;
+          };
+        };
         nano.enable = false;
       };
 
