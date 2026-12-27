@@ -5,6 +5,7 @@
   ./misc/nixpkgs.nix
   ./os-specific/nixos/machine-id.nix
   ./os-specific/nixos/persistence.nix
+  ./os-specific/nixos/vrf.nix
   ./profiles/baseline.nix
   ./services/caddy/default.nix
   ./services/caddy/http.nix
