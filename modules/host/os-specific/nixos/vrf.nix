@@ -206,7 +206,11 @@ in
               name = "40-${name}";
               value = {
                 name = name;
-                address = [ "${stubAddress}/32" ];
+                address = [
+                  "127.0.0.1/8"
+                  "${stubAddress}/32"
+                  "::1/128"
+                ];
               };
             }
           ]
