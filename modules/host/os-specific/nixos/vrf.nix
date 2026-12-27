@@ -161,7 +161,11 @@ in
           enable = true;
           enableNsncd = true;
         };
-        resolved.settings.Resolve.DNSStubListener = false;
+        resolved.settings.Resolve = {
+          DNSStubListener = false;
+          LLMNR = false;
+          MulticastDNS = false;
+        };
       };
 
       systemd.network.netdevs = lib.mapAttrs' (
