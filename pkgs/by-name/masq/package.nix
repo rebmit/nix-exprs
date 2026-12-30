@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "masq";
-  version = "0-unstable-2026-12-29";
+  version = "0-unstable-2026-12-30";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -15,11 +15,11 @@ buildGoModule (finalAttrs: {
   src = fetchFromGitHub {
     owner = "rebmit";
     repo = "masq";
-    rev = "639e1569fb562f491577539a6e1a469af6498bd1";
-    hash = "sha256-2EDrxVGkY9r1WFFXwawr/4rvW7Ka8zJfJ9A4nUOBjJ8=";
+    rev = "896fb96cc6efcd3d8a9e8df234975660e52830f0";
+    hash = "sha256-lgxSohnH62xhlWg73uor/D+CzEVXwN88avmNbFXU92w=";
   };
 
-  vendorHash = "sha256-lUgRPeG3vtOoGLaMBZ0zXhskxr2LEdu8a7SR3JtkMWc=";
+  vendorHash = "sha256-AmpMBJGzmglJ5FedUUyUtRjRlBYCoQRpQFRUD62YNi0=";
 
   ldflags = [
     "-s"
